@@ -1,0 +1,32 @@
+server:
+  port: ${SERVER_PORT:19003}
+
+spring:
+  application:
+    name: qwen-chat-server
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:null}
+    allowed-origin-patterns: ${CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost,http://127.0.0.1,http://localhost:*,http://127.0.0.1:*,http://192.168.*:*,http://10.*:*,http://172.16.*:*,http://172.17.*:*,http://172.18.*:*,http://172.19.*:*,http://172.2*:*,http://172.30.*:*,http://172.31.*:*,chrome-extension://*,moz-extension://*,safari-web-extension://*}
+  ollama:
+    base-url: ${OLLAMA_BASE_URL:http://127.0.0.1:11434}
+    model: ${OLLAMA_MODEL:qwen3.5:0.8b}
+    timeout: ${OLLAMA_TIMEOUT:600s}
+    system-prompt: ${OLLAMA_SYSTEM_PROMPT:永远使用中文回复用户，包括思考过程和最终回答都必须使用中文。思考过程必须简洁、聚焦、避免重复，优先快速得出结论；除非用户明确要求详细推理，否则不要长篇推演。}
+    max-output-tokens: ${OLLAMA_MAX_OUTPUT_TOKENS:2048}
+    context-tokens: ${OLLAMA_CONTEXT_TOKENS:8192}
+
+logging:
+  level:
+    com.qwenchat: INFO
